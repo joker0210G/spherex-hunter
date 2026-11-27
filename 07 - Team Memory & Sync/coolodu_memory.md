@@ -3,11 +3,21 @@
 > **Branch:** `coolodu/web-frontend`
 
 ## Personal Status:
-- **Current Task:** Synchronized branch with `origin/main` (including live Vercel cloud deployment docs, backend async performance pipeline overhaul, and authentic high-resolution screenshot gallery). Resolved runtime `ReferenceError: toggleTargetDropdown is not defined` in `frontend/index.html` preventing canvas and scene collection tree initialization. Replaced with `toggleTargetPresetsPopup(false)` and exposed global backwards-compatible window alias. Streamlined the viewport HUD and verified all contract tests pass 100% green.
-- **Next Task:** Maintain clean branch state and prepare final challenge submission demo materials.
+- **Current Task:** Completed the handcrafted editorial UI redesign with warm paper palette (`#faf7f2`), terracotta and olive accents, asymmetric layouts, and full functional "Times New Roman" typography integration with interactive switcher (`#btnFontToggle` and `#fontSelectorDropdown`). All 30 UI contract tests and ruff checks pass 100% green.
+- **Next Task:** Maintain clean branch state and coordinate with team for final challenge submission and merge to main.
 - **Blockers:** None.
 
 ## Assigned Tasks:
+- [x] **[Functional Times New Roman Typography & Interactive Font Switcher Engine]**:
+  - Integrated universal Times New Roman typography rules (`[data-font="times-new-roman"]`) across all UI elements, headings, body, and controls in `frontend/assets/custom.css`.
+  - Added interactive header font switcher dropdown (`#btnFontToggle` and `#fontSelectorDropdown`) in `frontend/index.html` supporting Times New Roman, Editorial Serif, Modern Sans, and Technical Mono.
+  - Wired `setObservatoryFont(fontKey)` in `initThemeErrorAndSessionsEngine` with `localStorage.spherex_font` persistence.
+  - Added contract test `test_interactive_times_new_roman_typography_engine_contract()` in `tests/test_ui_contract.py`.
+  - Verified live in browser subagent: dynamic font switching works smoothly, celestial FITS plate remains dark and invariant. 30/30 contract tests pass 100% green.
+- [x] **[Handcrafted Editorial UI Redesign (Warm Paper Palette & Human Feel)]**:
+  - Replaced sterile SaaS/AI template styles with a handcrafted editorial aesthetic: warm paper base (`#faf7f2`), terracotta clay (`#c45836`) and botanical olive (`#3f6348`) accents, hand-inked borders, and varied card treatments.
+  - Overrode low-contrast button and sidebar states, resolved search icon text overlap, and expanded metadata widths.
+  - Preserved strict astronomical canvas invariance (`#astroCanvas`, `#viewportContainer`) ensuring deep celestial plate contrast per NASA requirements.
 - [x] **[Resolve toggleTargetDropdown Runtime ReferenceError & Restore Full Initialization]**:
   - Fixed unhandled `ReferenceError: toggleTargetDropdown is not defined` at line 6147 in `frontend/index.html` caused by earlier target preset consolidation.
   - Replaced call with `toggleTargetPresetsPopup(false)` and added `window.toggleTargetDropdown = toggleTargetPresetsPopup;` alias.
